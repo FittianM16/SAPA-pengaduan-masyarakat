@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buat Pengaduan | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+            <a href="{{ url_for('masyarakat_dashboard') }}">
+                Kembali ke Dashboard
+            </a>
+        </nav>
+
+    </header>
+
+
+    <main class="auth-main">
+
+        <section class="auth-card complaint-form-card">
+
+            <p class="eyebrow">LAYANAN PENGADUAN</p>
+
+            <h1>Buat Pengaduan</h1>
+
+            <p class="auth-description">
+                Sampaikan permasalahan yang terjadi
+                di lingkungan Kabupaten Aceh Tamiang.
+                Berikan informasi secara jelas dan lengkap.
+            </p>
+
+
+            {% if error_message %}
+
+                <div class="form-message error">
+                    {{ error_message }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST"
+                  action="{{ url_for('buat_pengaduan') }}">
+
+                <div class="form-field">
+
+                    <label for="title">
+                        Judul Pengaduan
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="Contoh: Kerusakan jalan di desa..."
+                        maxlength="120"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="description">
+                        Isi Pengaduan
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="6"
+                        maxlength="5000"
+                        placeholder="Jelaskan permasalahan yang terjadi secara terperinci..."
+                        required
+                    ></textarea>
+
+                    <small>
+                        Maksimal 5.000 karakter.
+                    </small>
+
+                </div>
+
+
+
+<!-- ================================= -->
+<!-- PILIH KECAMATAN -->
+<!-- ================================= -->
+
+<div class="form-field">
+
+    <label for="district_id">
+        Kecamatan
+    </label>
+
+    <select
+        id="district_id"
+        name="district_id"
+        required
+    >
+
+        <option value="">
+            Pilih Kecamatan
+        </option>
+
+        {% for district in districts %}
+
+            <option value="{{ district['id'] }}">
+                {{ district['name'] }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- PILIH DESA/KAMPUNG -->
+<!-- ================================= -->
+
+<div class="form-field">
+
+    <label for="village_id">
+        Desa/Kampung
+    </label>
+
+    <select
+        id="village_id"
+        name="village_id"
+        disabled
+        required
+    >
+
+        <option value="">
+            Pilih Kecamatan Terlebih Dahulu
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- PILIH DUSUN -->
+<!-- ================================= -->
+
+<div class="form-field">
+
+    <label for="hamlet_id">
+        Dusun
+    </label>
+
+    <select
+        id="hamlet_id"
+        name="hamlet_id"
+        disabled
+        required
+    >
+
+        <option value="">
+            Pilih Desa Terlebih Dahulu
+        </option>
+
+    </select>
+
+    <small>
+        Jika nama dusun belum tersedia, pilih
+        "Dusun tidak tercantum".
+    </small>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- INPUT DUSUN MANUAL -->
+<!-- ================================= -->
+
+<div
+    class="form-field"
+    id="hamlet-manual-field"
+    hidden
+>
+
+    <label for="hamlet_name">
+        Nama Dusun
+    </label>
+
+    <input
+        type="text"
+        id="hamlet_name"
+        name="hamlet_name"
+        maxlength="120"
+        placeholder="Tuliskan nama dusun"
+    >
+
+</div>
+
+
+<!-- ================================= -->
+<!-- ALAMAT LEBIH SPESIFIK -->
+<!-- ================================= -->
+
+<div class="form-field">
+
+    <label for="address_detail">
+        Alamat Lebih Spesifik
+    </label>
+
+    <textarea
+        id="address_detail"
+        name="address_detail"
+        rows="4"
+        maxlength="300"
+        placeholder="Contoh: Gang Melati, dekat masjid, atau di samping jembatan..."
+        required
+    ></textarea>
+
+    <small>
+        Tuliskan nama gang, jalan, bangunan,
+        atau patokan yang mudah dikenali petugas.
+    </small>
+
+</div>
+
+
+<!-- Pesan jika data wilayah gagal dimuat -->
+
+<div
+    id="address-load-error"
+    class="form-message error"
+    hidden
+    role="alert"
+></div>
+
+
+
+                <button type="submit"
+                        class="button button-primary button-full">
+                    Kirim Pengaduan
+                </button>
+
+
+                <a href="{{ url_for('masyarakat_dashboard') }}"
+                   class="cancel-link">
+                    Batalkan
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+    </footer>
+    
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>

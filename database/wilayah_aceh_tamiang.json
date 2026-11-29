@@ -1,0 +1,90 @@
+{
+  "region": "Kabupaten Aceh Tamiang, Aceh, Indonesia",
+  "village_reference": "Daftar kode dan nama wilayah desa yang ditranskripsikan dari cahyadsn/wilayah, db/wilayah.sql (Kepmendagri 2025); jumlah per kecamatan dicocokkan dengan tabel BPS Aceh Tamiang 2025.",
+  "districts": [
+    {
+      "code": "11.16.01",
+      "name": "Manyak Payed",
+      "villages": [
+        "Simpang Lhee", "Buket Panyang Sa", "Buket Panyang Dua", "Seuneubok Baru", "Sampaimah", "Krueng Sikajang", "Seuneubok Punti", "Mesjid", "Paya Ketenggar", "Pahlawan", "Matang Ara Aceh", "Ie Bintah", "Geudham", "Geulanggang Merak", "Bukit Paya", "Dagang Setia", "Meunasah Paya", "Benteng Anyer", "Tanjung Neraca", "Lueng Manyo", "Tualang Baro", "Lhok Medang Ara", "Kaseh Sayang", "Seuneubok Pidie", "Matang Cincin", "Matang Ara Jawa", "Meurandeh", "Raja Tuha", "Ujung Tanjung", "Alue Ie Puteh", "Alue Sentang", "Seuneubok Cantek", "Sapta Marga", "Paya Baru", "Bandung Jaya", "Pandan Sari"
+      ]
+    },
+    {
+      "code": "11.16.02",
+      "name": "Bendahara",
+      "villages": [
+        "Mesjid Sungai Iyu", "Alur Cantik", "Tanjung Lipat I", "Tanjung Lipat II", "Seuneubok Dalam Mesjid", "Bandar Baru", "Cinta Raja", "Kuala Genting", "Bandar Khalifah", "Suka Mulia Bendahara", "Seuneubok Aceh", "Tengku Tinggi", "Perkebunan Sungai Iyu", "Marlempang", "Balai", "Lubuk Batil", "Lambung Blang", "Tanjung Parit", "Tanjung", "Raja", "Tumpok Tengoh", "Upah", "Perkebunan Upah", "Matang Tepah", "Seuneubok Dalam Upah", "Mesjid Bendahara", "Teluk Kemiri", "Teluk Kepayang", "Teluk Halban", "Rantau Pakam", "Tanjung Binjai", "Tanjung Mulia", "Kuala Penaga"
+      ]
+    },
+    {
+      "code": "11.16.03",
+      "name": "Karang Baru",
+      "villages": [
+        "Kesehatan", "Suka Jadi", "Menanggini", "Tanjung Karang", "Bundar", "Dalam", "Tanah Terban", "Air Tenang", "Johar", "Tupah", "Banai", "Rantau Panjang", "Medang Ara", "Pahlawan", "Alur Selalas", "Paya Tampah", "Alur Baung", "Kebun Tanah Terban", "Kebun Medang Ara", "Kebun Afdeling Seleleh", "Paya Awe", "Simpang Empat", "Paya Kulbi", "Alur Bemban", "Paya Meta", "Tanjung Seumantoh", "Bukit Keranji", "Kebun Tanjung Seumantoh", "Bukit Panjang", "Alue Lhok", "Suka Jadi Paya Bujok"
+      ]
+    },
+    {
+      "code": "11.16.04",
+      "name": "Seruway",
+      "villages": [
+        "Pekan Seruway", "Binjai", "Pantai Balai", "Padang Langgis", "Suka Ramai Satu", "Suka Ramai Dua", "Perkebunan Seruway", "Gedung Biara", "Alur Alim", "Tualang", "Matang Sentang", "Air Masin", "Sidodadi", "Perk. Gedung Biara", "Muka Sungai Kuruk", "Paya Udang", "Gelung", "Kampung Baru", "Kuala Pusung Kapal", "Sungai Kuruk I", "Sungai Kuruk II", "Sungai Kuruk III", "Tangsi Lama", "Lubuk Damar"
+      ]
+    },
+    {
+      "code": "11.16.05",
+      "name": "Kota Kualasimpang",
+      "villages": [
+        "Kota Kualasimpang", "Perdamaian", "Sriwijaya", "Bukit Tempurung", "Kota Lintang"
+      ]
+    },
+    {
+      "code": "11.16.06",
+      "name": "Kejuruan Muda",
+      "villages": [
+        "Bukit Rata", "Pangkalan", "Tanjung Mancang", "Simpang Kanan", "Tanjung Genteng", "Gerenggam", "Suka Makmur", "Alur Selebu", "Sungai Liput", "Kebun Sungai Liput", "Purwodadi", "Jawa", "Sidodadi", "Karang Jadi", "Seumadam", "Alur Mentawak"
+      ]
+    },
+    {
+      "code": "11.16.07",
+      "name": "Tamiang Hulu",
+      "villages": [
+        "Alur Tani Satu", "Alur Tani Dua", "Bandar Khalifah", "Kaloy", "Perkebunan Pulau Tiga", "Harum Sari", "Bandar Setia", "Rongoh", "Wono Sari"
+      ]
+    },
+    {
+      "code": "11.16.08",
+      "name": "Rantau",
+      "villages": [
+        "Benua Raja", "Landuh", "Paya Bedi", "Ingin Jaya", "Suka Rahmat", "Suka Jadi", "Durian", "Rantau Pauh", "Alur Cucur", "Pertamina", "Kebun Rantau", "Alur Manis", "Jamur Jelatang", "Suka Rakyat", "Jamur Labu", "Suka Mulia", "Mekar Jaya"
+      ]
+    },
+    {
+      "code": "11.16.09",
+      "name": "Banda Mulia",
+      "villages": [
+        "Telaga Meuku Sa", "Telaga Meuku Dua", "Alur Nunang", "Tanjung Keramat", "Matang Seping", "Besar", "Paya Rahat", "Suka Jadi", "Suka Mulia Upah", "Suka Damai"
+      ]
+    },
+    {
+      "code": "11.16.10",
+      "name": "Bandar Pusaka",
+      "villages": [
+        "Aras Sembilan", "Jambo Rambong", "Blang Kandis", "Alur Jambu", "Perkebunan Alur Jambu", "Batang Ara", "Perupuk", "Serba", "Sunting", "Rantau Bintang", "Babo", "Pantai Cempa", "Pengidam", "Bengkelang", "Batu Bedulang"
+      ]
+    },
+    {
+      "code": "11.16.11",
+      "name": "Tenggulun",
+      "villages": [
+        "Tebing Tinggi", "Rimba Sawang", "Tenggulun", "Selamat", "Simpang Kiri", "Sumber Makmur"
+      ]
+    },
+    {
+      "code": "11.16.12",
+      "name": "Sekerak",
+      "villages": [
+        "Bandar Mahligai", "Sekerak Kiri", "Pantai Tinjau", "Pantai Perlak", "Kebun Batang Ara", "Sekerak Kanan", "Lubuk Sidup", "Sekumur", "Tanjung Gelumpang", "Pematang Durian", "Juar", "Sulum", "Suka Makmur", "Baling Karang"
+      ]
+    }
+  ]
+}

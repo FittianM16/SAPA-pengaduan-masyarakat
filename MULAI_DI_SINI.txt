@@ -1,0 +1,48 @@
+PETUNJUK MEMULAI APLIKASI SAPA
+Sistem Aplikasi Pengaduan Masyarakat
+Wilayah: Kabupaten Aceh Tamiang, Aceh, Indonesia
+
+A. PERSIAPAN
+1. Pastikan Python 3 sudah terpasang di Windows.
+2. Ekstrak seluruh isi file ZIP ke satu folder baru, misalnya Documents\SAPA-BARU.
+3. Buka Visual Studio Code.
+4. Pilih File > Open Folder, lalu pilih folder SAPA-BARU yang berisi app.py.
+5. Buka Terminal > New Terminal.
+
+B. MEMBUAT LINGKUNGAN PYTHON
+Jalankan perintah berikut satu per satu:
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+Jika PowerShell memblokir aktivasi, jalankan:
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Setelah itu, ulangi perintah aktivasi.
+
+C. MENJALANKAN APLIKASI
+Jalankan:
+python app.py
+
+Buka browser dan kunjungi:
+http://127.0.0.1:5000
+
+Biarkan terminal tetap terbuka selama aplikasi digunakan.
+Untuk menghentikan server, tekan Ctrl+C pada terminal.
+
+D. DATABASE
+File database/sapa.db menyimpan akun dan pengaduan demonstrasi.
+Jangan hapus atau ganti file tersebut jika ingin mempertahankan data.
+Buat salinan cadangan sebelum melakukan perubahan besar.
+
+E. AKUN ADMIN
+Gunakan akun admin yang sudah tersimpan pada database.
+Jika database kosong dan perlu membuat akun admin baru, hentikan server lalu jalankan:
+python create_admin.py
+
+F. CATATAN
+Daftar kecamatan dan desa/kampung disimpan pada database dan file JSON.
+Data dusun belum diisi; pengguna dapat memilih opsi dusun tidak tercantum dan mengetik namanya.
+Aplikasi ini disiapkan untuk pengembangan dan demonstrasi lokal.
+Jangan gunakan debug=True pada server publik.

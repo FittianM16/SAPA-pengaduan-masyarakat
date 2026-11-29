@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Pengaduan | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+
+            <a href="{{ url_for('masyarakat_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('riwayat_pengaduan') }}">
+                Riwayat
+            </a>
+
+            <a href="{{ url_for('profil_masyarakat') }}">
+                Profil
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="button button-outline" type="submit">
+                    Keluar
+                </button>
+            </form>
+
+        </nav>
+
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <a href="{{ url_for('riwayat_pengaduan') }}"
+           class="text-link">
+            ← Kembali ke Riwayat
+        </a>
+
+
+        <section class="content-panel detail-panel">
+
+            <p class="eyebrow">DETAIL LAPORAN</p>
+
+            <h1>{{ complaint["title"] }}</h1>
+
+
+            <div class="detail-code">
+
+                <span>Kode Pengaduan</span>
+
+                <strong>
+                    {{ complaint["complaint_code"] }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-status">
+
+                <span>Status Pengaduan</span>
+
+                {% if complaint["status"] == "menunggu_pemeriksaan" %}
+
+                    <span class="status-badge waiting">
+                        Menunggu Pemeriksaan
+                    </span>
+
+                {% elif complaint["status"] == "diproses" %}
+
+                    <span class="status-badge processing">
+                        Sedang Diproses
+                    </span>
+
+                {% elif complaint["status"] == "selesai" %}
+
+                    <span class="status-badge completed">
+                        Selesai
+                    </span>
+
+                {% elif complaint["status"] == "ditolak" %}
+
+                    <span class="status-badge rejected">
+                        Ditolak
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <h3>Informasi Pengaduan</h3>
+
+                <p class="detail-label">Tanggal Pengiriman</p>
+
+                <p>{{ complaint["created_at"] }}</p>
+
+
+                <p class="detail-label">Isi Pengaduan</p>
+
+                <p class="detail-description">
+                    {{ complaint["description"] }}
+                </p>
+
+
+                <p class="detail-label">Alamat Kejadian</p>
+
+                <p class="detail-description">
+                    {{ complaint["location"] }}
+                </p>
+
+            </div>
+
+
+            {% if complaint["status"] == "ditolak" %}
+
+                <div class="detail-section rejection-section">
+
+                    <h3>Alasan Penolakan</h3>
+
+                    {% if complaint["rejection_reason"] %}
+
+                        <p>
+                            {{ complaint["rejection_reason"] }}
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Belum ada penjelasan penolakan yang tersedia.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="detail-section">
+
+                <h3>Informasi Penanganan</h3>
+
+                {% if handling_updates %}
+
+                    <div class="handling-list">
+
+                        {% for update in handling_updates %}
+
+                            <article class="handling-item">
+
+                                <p class="detail-label">
+                                    {{ update["published_at"] }}
+                                </p>
+
+                                <p>
+                                    {{ update["content"] }}
+                                </p>
+
+                                <small>
+                                    Dipublikasikan oleh:
+                                    {{ update["admin_name"] }}
+                                </small>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <p>
+                            Belum ada informasi penanganan
+                            yang dipublikasikan oleh admin.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+
+    </footer>
+
+</body>
+</html>

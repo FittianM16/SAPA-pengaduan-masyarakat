@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daftar Akun | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+            <a href="/">Beranda</a>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+
+            <p class="eyebrow">BUAT AKUN BARU</p>
+
+            <h1>Daftar SAPA</h1>
+
+            <p class="auth-description">
+                Buat akun untuk mulai menyampaikan
+                pengaduan masyarakat Aceh Tamiang.
+            </p>
+
+            {% if success_message %}
+                <div class="form-message success">
+                    {{ success_message }}
+                </div>
+            {% endif %}
+
+            {% if error_message %}
+                <div class="form-message error">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('register') }}">
+
+                <div class="form-field">
+                    <label for="full_name">Nama Lengkap</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Alamat Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="contoh@email.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                
+<div class="form-field">
+    <label for="password">Kata Sandi</label>
+
+    <div class="password-input-wrap">
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimal 8 karakter"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            data-password-toggle
+            aria-controls="password"
+            aria-label="Tampilkan kata sandi"
+            aria-pressed="false"
+        >
+            <svg class="eye-open" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            <svg class="eye-closed" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" aria-hidden="true">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+
+<div class="form-field">
+    <label for="confirm_password">
+        Konfirmasi Kata Sandi
+    </label>
+
+    <div class="password-input-wrap">
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Ulangi kata sandi"
+            minlength="8"
+            autocomplete="new-password"
+            required
+        >
+
+        <button
+            type="button"
+            class="password-toggle"
+            data-password-toggle
+            aria-controls="confirm_password"
+            aria-label="Tampilkan kata sandi"
+            aria-pressed="false"
+        >
+            <svg class="eye-open" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+
+            <svg class="eye-closed" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" aria-hidden="true">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.9"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+
+                <button type="submit"
+                        class="button button-primary button-full">
+                    Buat Akun
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Sudah memiliki akun?
+                <a href="/">Kembali ke beranda</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+    </footer>
+
+</body>
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</html>

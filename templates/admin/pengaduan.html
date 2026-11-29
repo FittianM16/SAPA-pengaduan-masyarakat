@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Pengaduan | SAPA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('admin_dashboard') }}">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigasi admin">
+        <a href="{{ url_for('profil_admin') }}">Profil</a>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_pengaduan') }}">Data Pengaduan</a>
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="button button-outline" type="submit">Keluar</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        <section class="dashboard-heading">
+            <div>
+                <p class="eyebrow">PENGELOLAAN LAPORAN</p>
+                <h1>Data Pengaduan</h1>
+                <p class="dashboard-description">
+                    Selamat datang, {{ full_name }}. Kelola seluruh pengaduan masyarakat Kabupaten Aceh Tamiang.
+                </p>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="form-message {{ category }}" role="status">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="complaint-summary">
+            <div>
+                <span>Total pengaduan masuk</span>
+                <h2>{{ total_complaints }}</h2>
+            </div>
+            <div>
+                <span>Hasil pencarian</span>
+                <h2>{{ result_count }}</h2>
+            </div>
+        </section>
+
+        <section class="content-panel admin-filter-panel" id="search-box">
+            <div class="panel-heading">
+                <p class="eyebrow">PENCARIAN LAPORAN</p>
+                <h2>Cari Pengaduan</h2>
+                <p class="dashboard-description">
+                    Cari berdasarkan kode, judul, isi laporan, alamat, atau nama pelapor.
+                </p>
+            </div>
+
+            <form method="GET" action="{{ url_for('admin_pengaduan') }}" class="admin-search-form">
+                <div class="form-field search-field">
+                    <label for="q">Kata Pencarian</label>
+                    <input
+                        type="search"
+                        id="q"
+                        name="q"
+                        value="{{ keyword }}"
+                        maxlength="100"
+                        placeholder="Contoh: kerusakan jalan, Karang Baru, atau kode pengaduan..."
+                    >
+                </div>
+
+                <div class="form-field filter-field">
+                    <label for="status">Filter Status</label>
+                    <select id="status" name="status">
+                        <option value="">Semua Status</option>
+                        <option value="menunggu_pemeriksaan" {% if selected_status == "menunggu_pemeriksaan" %}selected{% endif %}>Menunggu Pemeriksaan</option>
+                        <option value="diproses" {% if selected_status == "diproses" %}selected{% endif %}>Diproses</option>
+                        <option value="selesai" {% if selected_status == "selesai" %}selected{% endif %}>Selesai</option>
+                        <option value="ditolak" {% if selected_status == "ditolak" %}selected{% endif %}>Ditolak</option>
+                    </select>
+                </div>
+
+                <div class="search-actions">
+                    <button type="submit" class="button button-primary">Cari Pengaduan</button>
+                    <a href="{{ url_for('admin_pengaduan') }}" class="button button-outline">Reset</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-panel admin-table-panel">
+            <div class="panel-heading">
+                <h2>Daftar Seluruh Pengaduan</h2>
+                <p class="dashboard-description">
+                    Menampilkan {{ result_count }} laporan yang sesuai dengan pencarian.
+                </p>
+            </div>
+
+            {% if complaints %}
+                <div class="table-scroll">
+                    <table class="complaint-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Pengaduan</th>
+                                <th>Nama Pelapor</th>
+                                <th>Judul Pengaduan</th>
+                                <th>Lokasi</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in complaints %}
+                                <tr>
+                                    <td><strong>{{ complaint["complaint_code"] }}</strong></td>
+                                    <td>{{ complaint["reporter_name"] }}</td>
+                                    <td>{{ complaint["title"] }}</td>
+                                    <td class="location-cell">{{ complaint["location"] }}</td>
+                                    <td>{{ complaint["created_at"] }}</td>
+                                    <td>
+                                        {% if complaint["status"] == "menunggu_pemeriksaan" %}
+                                            <span class="status-badge waiting">Menunggu Pemeriksaan</span>
+                                        {% elif complaint["status"] == "diproses" %}
+                                            <span class="status-badge processing">Diproses</span>
+                                        {% elif complaint["status"] == "selesai" %}
+                                            <span class="status-badge completed">Selesai</span>
+                                        {% elif complaint["status"] == "ditolak" %}
+                                            <span class="status-badge rejected">Ditolak</span>
+                                        {% else %}
+                                            <span class="status-badge">Status tidak dikenal</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a
+                                            class="text-link"
+                                            href="{{ url_for('admin_detail_pengaduan', complaint_id=complaint['id']) }}"
+                                        >Periksa Laporan</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>Pengaduan Tidak Ditemukan</h3>
+                    <p>Tidak ada laporan yang sesuai dengan kata pencarian atau filter status.</p>
+                    <a href="{{ url_for('admin_pengaduan') }}" class="button button-outline">
+                        Tampilkan Semua Pengaduan
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>SAPA - Sistem Aplikasi Pengaduan Masyarakat</span>
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+    </footer>
+</body>
+</html>

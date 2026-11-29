@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Masyarakat | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+            <a href="{{ url_for('masyarakat_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{url_for('riwayat_pengaduan')}}">
+                Riwayat Pengaduan
+            </a>
+
+            <a href="{{ url_for('profil_masyarakat') }}">
+                Profil
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="button button-outline" type="submit">
+                    Keluar
+                </button>
+            </form>
+        </nav>
+
+    </header>
+
+
+    <main class="dashboard-main">
+
+        <section class="dashboard-heading">
+
+            <div>
+                <p class="eyebrow">DASHBOARD MASYARAKAT</p>
+
+                <h1>Halo, {{ full_name }}!</h1>
+
+                <p class="dashboard-description">
+                    Selamat datang di SAPA.
+                    Pantau dan sampaikan pengaduan
+                    mengenai lingkunganmu.
+                </p>
+            </div>
+
+            <a href="{{ url_for('buat_pengaduan') }}"
+               class="button button-primary">
+                + Buat Pengaduan
+            </a>
+
+        </section>
+
+
+        <!-- Pesan keberhasilan -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="form-message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- Statistik pengaduan -->
+        <section class="stat-grid">
+
+            <div class="stat-card">
+                <p>Total Pengaduan</p>
+                <h2>{{ stats["total"] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Menunggu Pemeriksaan</p>
+                <h2>{{ stats["waiting"] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Sedang Diproses</p>
+                <h2>{{ stats["processing"] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Selesai</p>
+                <h2>{{ stats["completed"] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Ditolak</p>
+                <h2>{{ stats["rejected"] }}</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Daftar pengaduan terbaru -->
+        <section class="content-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">AKTIVITAS</p>
+                    <h2>Pengaduan Terbaru</h2>
+                </div>
+            </div>
+
+
+            {% if recent_complaints %}
+
+                <div class="table-scroll">
+
+                    <table class="complaint-table">
+
+                        <thead>
+                            <tr>
+                                <th>Kode Pengaduan</th>
+                                <th>Judul</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for complaint in recent_complaints %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ complaint["complaint_code"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ complaint["title"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ complaint["created_at"] }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if complaint["status"] == "menunggu_pemeriksaan" %}
+
+                                            <span class="status-badge waiting">
+                                                Menunggu Pemeriksaan
+                                            </span>
+
+                                        {% elif complaint["status"] == "diproses" %}
+
+                                            <span class="status-badge processing">
+                                                Diproses
+                                            </span>
+
+                                        {% elif complaint["status"] == "selesai" %}
+
+                                            <span class="status-badge completed">
+                                                Selesai
+                                            </span>
+
+                                        {% elif complaint["status"] == "ditolak" %}
+
+                                            <span class="status-badge rejected">
+                                                Ditolak
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>Belum ada pengaduan</h3>
+
+                    <p>
+                        Kamu belum pernah mengirimkan
+                        laporan melalui SAPA.
+                    </p>
+
+                    <a href="{{ url_for('buat_pengaduan') }}"
+                       class="button button-primary">
+                        Buat Pengaduan Pertama
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SAPA - Sistem Aplikasi Pengaduan Masyarakat Kabupaten Aceh Tamiang.">
+    <title>SAPA | Pengaduan Masyarakat Aceh Tamiang</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="SAPA halaman utama">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+        <nav class="header-nav" aria-label="Navigasi utama">
+            <a href="#tentang">Tentang</a>
+            <a class="button button-outline" href="#masuk">Masuk</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">KABUPATEN ACEH TAMIANG</p>
+                <h1>Sampaikan pengaduan,<br><span>bangun perubahan.</span></h1>
+                <p class="hero-description">
+                    SAPA merupakan sarana pengaduan masyarakat untuk menyampaikan
+                    permasalahan di lingkungan Kabupaten Aceh Tamiang dengan lebih
+                    mudah dan terarah.
+                </p>
+                <div class="hero-actions" id="masuk">
+                    <a class="button button-primary" href="{{ url_for('login') }}">
+    Masuk ke Akun
+</a>
+<a class="button button-light" href="{{ url_for('register') }}">
+    Daftar Akun
+</a>
+                    <a class="button button-light" href="#tentang">Pelajari SAPA</a>
+                </div>
+            </div>
+            <div class="hero-panel" aria-label="Informasi layanan SAPA">
+                <div class="panel-icon">S</div>
+                <p class="panel-label">LAYANAN PENGADUAN</p>
+                <h2>Suara masyarakat<br>untuk lingkungan yang lebih baik.</h2>
+                <div class="panel-divider"></div>
+                <p class="panel-caption">Satu tempat untuk menyampaikan dan memantau pengaduan.</p>
+            </div>
+        </section>
+
+        <section class="about" id="tentang">
+            <p class="eyebrow">MENGENAL SAPA</p>
+            <h2>Pengaduan lebih mudah dan terpantau.</h2>
+            <p>
+                Melalui SAPA, masyarakat dapat menyampaikan laporan dan melihat
+                perkembangan pengaduannya. Admin bertugas memeriksa laporan serta
+                menyampaikan informasi penanganan.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pemeriksaan Pengaduan | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_pengaduan') }}">
+                Data Pengaduan
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <button class="button button-outline" type="submit">
+                    Keluar
+                </button>
+
+            </form>
+
+        </nav>
+
+    </header>
+
+
+    <main class="admin-main">
+
+        <a href="{{ url_for('admin_pengaduan') }}"
+           class="text-link">
+            ← Kembali ke Data Pengaduan
+        </a>
+
+
+        <!-- PESAN SISTEM -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="form-message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- DETAIL LAPORAN -->
+        <section class="content-panel admin-detail-panel">
+
+            <p class="eyebrow">PEMERIKSAAN LAPORAN</p>
+
+            <h1>{{ complaint["title"] }}</h1>
+
+
+            <div class="detail-code">
+
+                <span>Kode Pengaduan</span>
+
+                <strong>
+                    {{ complaint["complaint_code"] }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <h3>Identitas Pelapor</h3>
+
+                <p class="detail-label">Nama Lengkap</p>
+
+                <p>{{ complaint["reporter_name"] }}</p>
+
+                <p class="detail-label">Email</p>
+
+                <p>{{ complaint["reporter_email"] }}</p>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <h3>Informasi Pengaduan</h3>
+
+                <p class="detail-label">Tanggal Pengiriman</p>
+
+                <p>{{ complaint["created_at"] }}</p>
+
+
+                <p class="detail-label">Isi Pengaduan</p>
+
+                <p class="detail-description">
+                    {{ complaint["description"] }}
+                </p>
+
+
+                <p class="detail-label">Alamat Lengkap</p>
+
+                <p class="detail-description">
+                    {{ complaint["location"] }}
+                </p>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <h3>Status Saat Ini</h3>
+
+                {% if complaint["status"] == "menunggu_pemeriksaan" %}
+
+                    <span class="status-badge waiting">
+                        Menunggu Pemeriksaan
+                    </span>
+
+                {% elif complaint["status"] == "diproses" %}
+
+                    <span class="status-badge processing">
+                        Diproses
+                    </span>
+
+                {% elif complaint["status"] == "selesai" %}
+
+                    <span class="status-badge completed">
+                        Selesai
+                    </span>
+
+                {% elif complaint["status"] == "ditolak" %}
+
+                    <span class="status-badge rejected">
+                        Ditolak
+                    </span>
+
+                {% endif %}
+
+
+                {% if complaint["status"] == "ditolak" %}
+
+                    <div class="rejection-section">
+
+                        <h3>Alasan Penolakan</h3>
+
+                        <p>
+                            {{ complaint["rejection_reason"] }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- FORM PERUBAHAN STATUS -->
+            <div class="detail-section">
+
+                <h3>Perbarui Status Pengaduan</h3>
+
+                <p class="dashboard-description">
+                    Pilih status sesuai hasil pemeriksaan.
+                    Jika laporan ditolak, alasan wajib diisi.
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'admin_update_status',
+                        complaint_id=complaint['id']
+                    ) }}"
+                >
+
+                    <div class="form-field">
+
+                        <label for="status">
+                            Status Pengaduan
+                        </label>
+
+                        <select id="status" name="status" required>
+
+                            <option
+                                value="menunggu_pemeriksaan"
+                                {% if complaint["status"] == "menunggu_pemeriksaan" %}selected{% endif %}
+                            >
+                                Menunggu Pemeriksaan
+                            </option>
+
+                            <option
+                                value="diproses"
+                                {% if complaint["status"] == "diproses" %}selected{% endif %}
+                            >
+                                Diproses
+                            </option>
+
+                            <option
+                                value="selesai"
+                                {% if complaint["status"] == "selesai" %}selected{% endif %}
+                            >
+                                Selesai
+                            </option>
+
+                            <option
+                                value="ditolak"
+                                {% if complaint["status"] == "ditolak" %}selected{% endif %}
+                            >
+                                Ditolak
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label for="rejection_reason">
+                            Alasan Penolakan
+                        </label>
+
+                        <textarea
+                            id="rejection_reason"
+                            name="rejection_reason"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Wajib diisi jika pengaduan ditolak..."
+                        >{{ complaint["rejection_reason"] or "" }}</textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        Simpan Perubahan Status
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMASI PENANGANAN -->
+            <div class="detail-section">
+
+                <h3>Publikasi Informasi Penanganan</h3>
+
+                <p class="dashboard-description">
+                    Informasi yang diterbitkan di sini
+                    dapat dibaca oleh masyarakat yang melaporkan.
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'admin_publish_handling',
+                        complaint_id=complaint['id']
+                    ) }}"
+                >
+
+                    <div class="form-field">
+
+                        <label for="content">
+                            Informasi Penanganan
+                        </label>
+
+                        <textarea
+                            id="content"
+                            name="content"
+                            rows="5"
+                            maxlength="3000"
+                            placeholder="Tuliskan perkembangan atau hasil penanganan pengaduan..."
+                            required
+                        ></textarea>
+
+                        <small>
+                            Maksimal 3.000 karakter.
+                        </small>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        Publikasikan Informasi
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- RIWAYAT PUBLIKASI -->
+            <div class="detail-section">
+
+                <h3>Riwayat Informasi Penanganan</h3>
+
+                {% if handling_updates %}
+
+                    {% for update in handling_updates %}
+
+                        <article class="handling-item">
+
+                            <p class="detail-description">
+                                {{ update["content"] }}
+                            </p>
+
+                            <small>
+                                Dipublikasikan oleh
+                                {{ update["admin_name"] }}
+                                pada
+                                {{ update["published_at"] }}
+                            </small>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <p>
+                            Belum ada informasi penanganan
+                            yang dipublikasikan.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <span>SAPA — Sistem Aplikasi Pengaduan Masyarakat</span>
+
+        <span>Kabupaten Aceh Tamiang, Aceh</span>
+
+    </footer>
+
+</body>
+
+</html>

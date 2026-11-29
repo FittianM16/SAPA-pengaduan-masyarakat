@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin | SAPA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SAPA</span>
+        </a>
+
+        <nav class="header-nav">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{url_for('admin_pengaduan')}}">
+                Data Pengaduan
+            </a>
+
+            <a href="{{ url_for('profil_admin') }}">
+                Profil
+            </a>
+
+            <a href="{{ url_for('admin_pengaduan') }}#search-box">
+                Pencarian
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+
+                <button class="button button-outline" type="submit">
+                    Keluar
+                </button>
+
+            </form>
+
+        </nav>
+
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="admin-main">
+
+        <!-- SAMBUTAN -->
+        <section class="dashboard-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    ADMINISTRATOR SAPA
+                </p>
+
+                <h1>Dashboard Admin</h1>
+
+                <p class="dashboard-description">
+                    Selamat datang, {{ full_name }}.
+                    Berikut ringkasan aktivitas pengaduan
+                    masyarakat Aceh Tamiang.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="admin-stat-grid">
+
+
+            <div class="admin-stat-card">
+
+                <p>Total Pengguna Masyarakat</p>
+
+                <h2>{{ total_users }}</h2>
+
+                <span>Pengguna terdaftar</span>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <p>Total Pengaduan</p>
+
+                <h2>{{ stats["total"] }}</h2>
+
+                <span>Seluruh laporan masuk</span>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <p>Menunggu Pemeriksaan</p>
+
+                <h2>{{ stats["waiting"] }}</h2>
+
+                <span>Status pengaduan</span>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <p>Sedang Diproses</p>
+
+                <h2>{{ stats["processing"] }}</h2>
+
+                <span>Status pengaduan</span>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <p>Selesai</p>
+
+                <h2>{{ stats["completed"] }}</h2>
+
+                <span>Status pengaduan</span>
+
+            </div>
+
+
+            <div class="admin-stat-card">
+
+                <p>Ditolak</p>
+
+                <h2>{{ stats["rejected"] }}</h2>
+
+                <span>Status pengaduan</span>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- GRAFIK BULANAN -->
+        <section class="content-panel admin-chart-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        STATISTIK TAHUNAN
+                    </p>
+
+                    <h2>Jumlah Pengaduan Bulanan</h2>
+
+                    <p class="dashboard-description">
+                        Periode Januari sampai Desember {{ current_year }}.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-scroll">
+
+                <div class="monthly-chart">
+
+                    {% for month in monthly_reports %}
+
+                        <div class="month-column">
+
+                            <span class="month-total">
+                                {{ month["total"] }}
+                            </span>
+
+                            <div class="month-bar-area">
+
+                                <div
+                                    class="month-bar"
+                                    style="height: {{ month['height'] }}%;"
+                                    title="{{ month['total'] }} pengaduan"
+                                ></div>
+
+                            </div>
+
+                            <span class="month-label">
+                                {{ month["name"] }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <p class="chart-note">
+                Jumlah pengaduan yang masuk pada setiap bulan.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <span>
+            SAPA — Sistem Aplikasi Pengaduan Masyarakat
+        </span>
+
+        <span>
+            Kabupaten Aceh Tamiang, Aceh
+        </span>
+
+    </footer>
+
+
+</body>
+
+</html>
